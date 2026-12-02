@@ -19,7 +19,14 @@ function goTo(screenId) {
         screen.classList.remove("active");
     });
 
-    document.getElementById(screenId).classList.add("active");
+    const target = document.getElementById(screenId);
+
+    if (!target) {
+        console.error("Screen not found:", screenId);
+        return;
+    }
+
+    target.classList.add("active");
 
     window.scrollTo(0, 0);
 }
@@ -74,13 +81,17 @@ async function handleNo() {
 
 let answerSubmitted = false;
 
+let sendingAnswer = false;
+
 async function submitAnswer(answer) {
 
-    if (answerSubmitted) return;
+    if (answerSubmitted || sendingAnswer) return;
 
     const yesButton = document.getElementById("yesButton");
     const noButton = document.getElementById("noButton");
     const status = document.getElementById("sendingMessage");
+
+    sendingAnswer = true;
 
     yesButton.disabled = true;
     noButton.disabled = true;
@@ -123,9 +134,19 @@ async function submitAnswer(answer) {
 
         const result = await response.json();
 
-        if (!response.ok || result.success === false) {
+        console.log("FormSubmit response:", result);
 
-            throw new Error("Email sending failed");
+        if (
+            !response.ok ||
+            (
+                result.success !== true &&
+                result.success !== "true"
+            )
+        ) {
+
+            throw new Error(
+                result.message || "ارسال پاسخ ناموفق بود."
+            );
 
         }
 
@@ -149,13 +170,17 @@ async function submitAnswer(answer) {
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Submission error:", error);
 
         status.textContent =
             "ارسال پاسخ ناموفق بود. دوباره تلاش کن.";
 
         yesButton.disabled = false;
         noButton.disabled = false;
+
+    } finally {
+
+        sendingAnswer = false;
 
     }
 
@@ -170,13 +195,17 @@ function createHeart() {
 
     const container = document.getElementById("hearts");
 
+    if (!container) return;
+
     const heart = document.createElement("div");
 
     heart.className = "floating-heart";
 
-    heart.textContent = Math.random() > 0.5 ? "💜" : "♡";
+    heart.textContent =
+        Math.random() > 0.5 ? "💜" : "♡";
 
-    heart.style.left = Math.random() * 100 + "%";
+    heart.style.left =
+        Math.random() * 100 + "%";
 
     heart.style.fontSize =
         (15 + Math.random() * 20) + "px";
