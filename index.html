@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Sana 💜</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-hearts" id="hearts"></div>
+
+    <!-- صفحه شروع -->
+    <section class="screen active" id="startScreen">
+
+        <div class="card">
+
+            <div class="big-heart">💜</div>
+
+            <h1>یه داستان کوچولو...</h1>
+
+            <p>
+                یه چیزی برات آماده کردم.
+                دوست داری ببینیش؟
+            </p>
+
+            <button onclick="goTo('gardenScreen')">
+                شروع کنیم ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- باغ -->
+    <section class="screen" id="gardenScreen">
+
+        <div class="card">
+
+            <h1>به باغ خوش اومدی 🌸</h1>
+
+            <p>
+                اینجا یه جای کوچیکه که
+                چندتا سورپرایز برات داره.
+            </p>
+
+            <div class="garden">
+
+                <div class="flower">🌷</div>
+                <div class="flower">🌸</div>
+                <div class="flower">🌻</div>
+                <div class="flower">🌹</div>
+
+            </div>
+
+            <button onclick="goTo('houseScreen')">
+                بریم داخل خونه 🏡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- خانه -->
+    <section class="screen" id="houseScreen">
+
+        <div class="card">
+
+            <h1>خونه کوچولوی ثنا 🏡</h1>
+
+            <p>
+                چندتا چیز اینجا منتظرته.
+            </p>
+
+            <div class="house-items">
+
+                <button onclick="showItem('یه جای کوچیک با کلی خاطره 💜')">
+                    🪟 پنجره
+                </button>
+
+                <button onclick="showItem('امیدوارم همیشه دلت شاد باشه 🌷')">
+                    🌷 گل
+                </button>
+
+                <button onclick="goTo('letterScreen')">
+                    💌 نامه
+                </button>
+
+            </div>
+
+            <p id="itemMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- نامه -->
+    <section class="screen" id="letterScreen">
+
+        <div class="card letter">
+
+            <div class="big-heart">💌</div>
+
+            <h1>یه نامه برای تو</h1>
+
+            <p>
+                ثنا،
+                <br><br>
+                شاید این سایت فقط چندتا صفحه و دکمه باشه،
+                ولی برای ساختنش وقت گذاشتم تا
+                یه لبخند کوچیک روی لبت بیاد.
+                <br><br>
+                امیدوارم از دیدنش خوشت بیاد.
+                <br><br>
+                حالا یه سؤال مهم‌تر دارم...
+            </p>
+
+            <button onclick="goTo('questionScreen')">
+                ادامه 💜
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- سؤال اصلی -->
+    <section class="screen" id="questionScreen">
+
+        <div class="card">
+
+            <div class="big-heart">💗</div>
+
+            <h1>ثنا، با من وارد رابطه می‌شی؟</h1>
+
+            <p id="questionMessage">
+                منتظر جوابت هستم.
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="yes-button"
+                    id="yesButton"
+                    onclick="submitAnswer('آره')">
+
+                    آره 💜
+
+                </button>
+
+                <button
+                    class="no-button"
+                    id="noButton"
+                    onclick="handleNo()">
+
+                    نه 🤍
+
+                </button>
+
+            </div>
+
+            <p id="sendingMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- پایان مثبت -->
+    <section class="screen" id="yesScreen">
+
+        <div class="card">
+
+            <div class="big-heart">💜</div>
+
+            <h1>چه خبر خوبی!</h1>
+
+            <p>
+                ممنون که جوابت رو بهم گفتی.
+                <br>
+                امیدوارم شروع یه اتفاق قشنگ باشه. 🌷
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- پایان منفی -->
+    <section class="screen" id="noScreen">
+
+        <div class="card">
+
+            <div class="big-heart">🤍</div>
+
+            <h1>ممنون که صادق بودی.</h1>
+
+            <p>
+                به تصمیمت احترام می‌ذارم.
+                <br>
+                امیدوارم همیشه خوشحال باشی. 🌸
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
