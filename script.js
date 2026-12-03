@@ -1,13 +1,4 @@
 // ===============================
-// تنظیمات FormSubmit
-// ===============================
-
-// توکن اختصاصی‌ای که FormSubmit در ایمیل تأیید فرستاده بود
-const FORM_URL =
-    "https://formsubmit.co/00893d2c0b2e3040ce73666114c949b4";
-
-
-// ===============================
 // تغییر صفحات
 // ===============================
 
@@ -47,7 +38,7 @@ function showItem(message) {
 
 let noCount = 0;
 
-async function handleNo() {
+function handleNo() {
 
     noCount++;
 
@@ -62,129 +53,41 @@ async function handleNo() {
 
     if (noCount === 2) {
 
-        message.textContent =
-            "یه فرصت دیگه به این پیشنهاد بده!";
+        message.textContent = "یه فرصت دیگه به این پیشنهاد بده!";
 
         return;
     }
 
     submitAnswer("نه");
-
 }
 
 
 // ===============================
-// ارسال پاسخ
+// انتخاب پاسخ
 // ===============================
 
 let answerSubmitted = false;
 
-let sendingAnswer = false;
-
 function submitAnswer(answer) {
 
-    if (answerSubmitted || sendingAnswer) return;
+    if (answerSubmitted) return;
 
-    const yesButton = document.getElementById("yesButton");
-    const noButton = document.getElementById("noButton");
-    const status = document.getElementById("sendingMessage");
+    answerSubmitted = true;
 
-    sendingAnswer = true;
+    document.getElementById("yesButton").disabled = true;
+    document.getElementById("noButton").disabled = true;
 
-    yesButton.disabled = true;
-    noButton.disabled = true;
+    if (answer === "آره") {
 
-    status.textContent = "در حال ارسال پاسخ... 💜";
+        goTo("yesScreen");
 
-    const currentDate = new Date();
+    } else {
 
-    const formattedDate =
-        currentDate.toLocaleString("fa-IR");
-
-    // ذخیره پاسخ
-    localStorage.setItem("latestAnswer", answer);
-    localStorage.setItem("answerDate", formattedDate);
-
-    // آدرس بازگشت بعد از ارسال
-    const resultCode = answer === "آره" ? "yes" : "no";
-
-    const returnURL =
-        window.location.origin +
-        window.location.pathname +
-        "?result=" + resultCode;
-
-    // ساخت فرم معمولی HTML
-    const form = document.createElement("form");
-
-    form.method = "POST";
-    form.action = FORM_URL;
-
-    // اطلاعات ارسالی
-    const fields = {
-
-        name: "site",
-
-        _subject: "پاسخ ثنا",
-
-        message:
-            "پاسخ ثنا: " + answer +
-            "\nتاریخ و ساعت: " + formattedDate,
-
-        _next: returnURL
-
-    };
-
-    // اضافه کردن اطلاعات به فرم
-    Object.entries(fields).forEach(([name, value]) => {
-
-        const input = document.createElement("input");
-
-        input.type = "hidden";
-        input.name = name;
-        input.value = value;
-
-        form.appendChild(input);
-
-    });
-
-    document.body.appendChild(form);
-
-    // ارسال مستقیم فرم
-    form.submit();
-
-}
-
-
-// ===============================
-// نمایش نتیجه بعد از بازگشت
-// ===============================
-
-window.addEventListener("DOMContentLoaded", () => {
-
-    const params = new URLSearchParams(window.location.search);
-
-    const result = params.get("result");
-
-    if (result === "yes" || result === "no") {
-
-        answerSubmitted = true;
-
-        const answer = result === "yes" ? "آره" : "نه";
-
-        localStorage.setItem("latestAnswer", answer);
-
-        goTo(result === "yes" ? "yesScreen" : "noScreen");
-
-        // پاک کردن پارامتر از آدرس
-        window.history.replaceState(
-            {},
-            document.title,
-            window.location.pathname
-        );
+        goTo("noScreen");
 
     }
 
-});
+}
 
 
 // ===============================
