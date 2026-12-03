@@ -2,11 +2,9 @@
 // تنظیمات FormSubmit
 // ===============================
 
+// توکن اختصاصی‌ای که FormSubmit در ایمیل تأیید فرستاده بود
 const FORM_URL =
-    "https://formsubmit.co/ajax/nadrkwchykh557@gmail.com";
-
-const EMAIL_ADDRESS =
-    "nadrkwchykh557@gmail.com";
+    "https://formsubmit.co/00893d2c0b2e3040ce73666114c949b4";
 
 
 // ===============================
@@ -70,20 +68,20 @@ async function handleNo() {
         return;
     }
 
-    await submitAnswer("نه");
+    submitAnswer("نه");
 
 }
 
 
 // ===============================
-// ارسال پاسخ به ایمیل
+// ارسال پاسخ
 // ===============================
 
 let answerSubmitted = false;
 
 let sendingAnswer = false;
 
-async function submitAnswer(answer) {
+function submitAnswer(answer) {
 
     if (answerSubmitted || sendingAnswer) return;
 
@@ -96,95 +94,97 @@ async function submitAnswer(answer) {
     yesButton.disabled = true;
     noButton.disabled = true;
 
-    status.textContent = "در حال ثبت پاسخ... 💜";
+    status.textContent = "در حال ارسال پاسخ... 💜";
 
     const currentDate = new Date();
 
     const formattedDate =
         currentDate.toLocaleString("fa-IR");
 
-    const data = {
+    // ذخیره پاسخ
+    localStorage.setItem("latestAnswer", answer);
+    localStorage.setItem("answerDate", formattedDate);
+
+    // آدرس بازگشت بعد از ارسال
+    const resultCode = answer === "آره" ? "yes" : "no";
+
+    const returnURL =
+        window.location.origin +
+        window.location.pathname +
+        "?result=" + resultCode;
+
+    // ساخت فرم معمولی HTML
+    const form = document.createElement("form");
+
+    form.method = "POST";
+    form.action = FORM_URL;
+
+    // اطلاعات ارسالی
+    const fields = {
 
         name: "site",
 
-        email: EMAIL_ADDRESS,
-
-        _subject: "site s",
+        _subject: "پاسخ ثنا",
 
         message:
             "پاسخ ثنا: " + answer +
-            "\nتاریخ و ساعت: " + formattedDate
+            "\nتاریخ و ساعت: " + formattedDate,
+
+        _next: returnURL
 
     };
 
-    try {
+    // اضافه کردن اطلاعات به فرم
+    Object.entries(fields).forEach(([name, value]) => {
 
-        const response = await fetch(FORM_URL, {
+        const input = document.createElement("input");
 
-            method: "POST",
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
 
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
+        form.appendChild(input);
 
-            body: JSON.stringify(data)
+    });
 
-        });
+    document.body.appendChild(form);
 
-        const result = await response.json();
+    // ارسال مستقیم فرم
+    form.submit();
 
-        console.log("FormSubmit response:", result);
+}
 
-        if (
-            !response.ok ||
-            (
-                result.success !== true &&
-                result.success !== "true"
-            )
-        ) {
 
-            throw new Error(
-                result.message || "ارسال پاسخ ناموفق بود."
-            );
+// ===============================
+// نمایش نتیجه بعد از بازگشت
+// ===============================
 
-        }
+window.addEventListener("DOMContentLoaded", () => {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const result = params.get("result");
+
+    if (result === "yes" || result === "no") {
 
         answerSubmitted = true;
 
+        const answer = result === "yes" ? "آره" : "نه";
+
         localStorage.setItem("latestAnswer", answer);
 
-        localStorage.setItem("answerDate", formattedDate);
+        goTo(result === "yes" ? "yesScreen" : "noScreen");
 
-        status.textContent = "پاسخ ثبت شد 💜";
-
-        if (answer === "آره") {
-
-            goTo("yesScreen");
-
-        } else {
-
-            goTo("noScreen");
-
-        }
-
-    } catch (error) {
-
-        console.error("Submission error:", error);
-
-        status.textContent =
-            "ارسال پاسخ ناموفق بود. دوباره تلاش کن.";
-
-        yesButton.disabled = false;
-        noButton.disabled = false;
-
-    } finally {
-
-        sendingAnswer = false;
+        // پاک کردن پارامتر از آدرس
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
 
     }
 
-}
+});
 
 
 // ===============================
